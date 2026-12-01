@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>フランス語 数字・時間・お会計リスニング完全攻略アプリ</title>
+  <!-- Tailwind CSS の読み込み -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Inter & Noto Sans JP) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    }
+    /* 音声再生中の波紋アニメーション */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.96); opacity: 0.75; }
+      70% { transform: scale(1.08); opacity: 0; }
+      100% { transform: scale(1.08); opacity: 0; }
+    }
+    .speaking-ring::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 1rem;
+      border: 3px solid #002395;
+      animation: pulse-ring 1.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      pointer-events: none;
+    }
+    /* スクロールバー非表示（タブ用） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-blue-200">
+
+  <!-- 上部トリコロールアクセントバー -->
+  <div class="w-full h-1.5 flex shrink-0">
+    <div class="w-1/3 bg-[#002395]"></div>
+    <div class="w-1/3 bg-white"></div>
+    <div class="w-1/3 bg-[#ED2939]"></div>
+  </div>
+
+  <!-- 購入者向け音声案内バナー -->
+  <div class="bg-slate-900 text-slate-200 text-[11px] sm:text-xs py-2 px-4 text-center flex items-center justify-center gap-2">
+    <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+    <span>※音声が鳴らない場合は <strong>Safari</strong> または <strong>Chrome</strong> で開き、端末の消音（マナー）モードを解除してください。</span>
+  </div>
+
+  <!-- メインコンテナ -->
+  <main class="flex-grow flex items-start sm:items-center justify-center p-3 sm:p-6">
+    <div class="w-full max-w-xl bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
+      
+      <!-- ヘッダー -->
+      <div class="px-5 sm:px-6 pt-5 pb-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-extrabold tracking-wider uppercase text-white bg-[#002395] px-2.5 py-0.5 rounded-full">Édition Complète</span>
+            <button type="button" id="openGuideBtn" class="text-[11px] font-bold text-[#002395] hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-0.5 rounded-full flex items-center gap-1 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <span>攻略チートシート</span>
+            </button>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5 tracking-tight">フランス語 数字・時間・お会計リスニング</h1>
+        </div>
+
+        <!-- スコア・ストリーク表示 -->
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200/80 px-3.5 py-2 rounded-2xl">
+          <div class="text-center">
+            <span class="text-[10px] font-semibold text-slate-400 block">連続正解</span>
+            <span id="streakCount" class="text-sm sm:text-base font-extrabold text-[#ED2939]">0</span>
+          </div>
+          <div class="h-6 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <span class="text-[10px] font-semibold text-slate-400 block">正答率</span>
+            <span id="accuracyRate" class="text-sm sm:text-base font-extrabold text-slate-800">--%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4つの学習モード切替タブ -->
+      <div class="bg-slate-50/80 border-b border-slate-200/80 px-3 sm:px-6 pt-2.5">
+        <div class="grid grid-cols-4 gap-1.5" id="mainModeTabs">
+          <button type="button" data-tab="basic" class="mode-tab pb-2.5 pt-2 px-1 text-xs font-extrabold border-b-2 border-[#002395] text-[#002395] flex flex-col items-center gap-0.5 transition cursor-pointer">
+            <span>基本トレーニング</span>
+            <span class="text-[10px] font-normal text-slate-500 hidden sm:inline">ans / euros / heure</span>
+          </button>
+          <button type="button" data-tab="cafe" class="mode-tab pb-2.5 pt-2 px-1 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex flex-col items-center gap-0.5 transition cursor-pointer">
+            <span>カフェお会計</span>
+            <span class="text-[10px] font-normal text-slate-400 hidden sm:inline">ユーロ＋サンチーム</span>
+          </button>
+          <button type="button" data-tab="time" class="mode-tab pb-2.5 pt-2 px-1 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex flex-col items-center gap-0.5 transition cursor-pointer">
+            <span>駅・時計表現</span>
+            <span class="text-[10px] font-normal text-slate-400 hidden sm:inline">et demie / moins</span>
+          </button>
+          <button type="button" data-tab="review" class="mode-tab pb-2.5 pt-2 px-1 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex flex-col items-center gap-0.5 transition relative cursor-pointer">
+            <span class="flex items-center gap-1">
+              <span>苦手復習</span>
+              <span id="weakCountBadge" class="bg-rose-500 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+            </span>
+            <span class="text-[10px] font-normal text-slate-400 hidden sm:inline">間違えた問題</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 音声非対応・エラー時のアラート -->
+      <div id="speechAlert" class="hidden mx-5 sm:mx-6 mt-4 p-3.5 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-800 leading-relaxed">
+        <div class="font-bold flex items-center gap-1.5 mb-1">
+          <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <span>音声再生に関するお知らせ</span>
+        </div>
+        <p id="speechAlertText">お使いのブラウザでは音声合成が制限されている可能性があります。</p>
+      </div>
+
+      <!-- モード別サブオプションエリア -->
+      <div class="px-5 sm:px-6 pt-4">
+        
+        <!-- 1. 基本トレーニング用オプション -->
+        <div id="optionsBasic" class="space-y-3">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500 block mb-1.5">単位を選択</label>
+            <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl" id="unitSelector">
+              <button type="button" data-unit="mix" class="unit-btn py-1.5 px-1 text-xs font-bold rounded-lg bg-white text-[#002395] shadow-sm transition cursor-pointer">
+                ミックス
+              </button>
+              <button type="button" data-unit="ans" class="unit-btn py-1.5 px-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                年齢 (ans)
+              </button>
+              <button type="button" data-unit="euros" class="unit-btn py-1.5 px-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                金額 (euros)
+              </button>
+              <button type="button" data-unit="heure" class="unit-btn py-1.5 px-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                時間 (heure)
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-[11px] font-bold text-slate-500">数字の出題範囲</label>
+              <span id="heureRangeNote" class="hidden text-[10px] font-bold text-[#002395] bg-blue-50 px-2 py-0.5 rounded-full">※時間モードは 1〜24時 で出題</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl" id="rangeSelector">
+              <button type="button" data-range="all" class="range-btn py-1.5 px-1 text-xs font-bold rounded-lg bg-white text-[#002395] shadow-sm transition cursor-pointer">
+                全範囲 (1-100)
+              </button>
+              <button type="button" data-range="basic" class="range-btn py-1.5 px-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                基本 (1-20)
+              </button>
+              <button type="button" data-range="mid" class="range-btn py-1.5 px-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                中盤 (21-69)
+              </button>
+              <button type="button" data-range="hard" class="range-btn py-1.5 px-1 text-xs font-medium rounded-lg text-rose-600 hover:text-rose-800 transition cursor-pointer">
+                難関 (70-100)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. カフェ・お会計モード用オプション -->
+        <div id="optionsCafe" class="hidden space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-bold text-slate-500">出題スタイル</label>
+            <span class="text-[10px] text-slate-400">例: 14€50 → quatorze euros cinquante</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl" id="cafeStyleSelector">
+            <button type="button" data-cafestyle="phrase" class="cafe-style-btn py-2 px-2 text-xs font-bold rounded-lg bg-white text-[#002395] shadow-sm transition cursor-pointer">
+              店員フレーズ付き<br><span class="text-[10px] font-normal text-slate-500">Ça fait ... s'il vous plaît.</span>
+            </button>
+            <button type="button" data-cafestyle="simple" class="cafe-style-btn py-2 px-2 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              金額のみシンプル<br><span class="text-[10px] font-normal text-slate-400">〇〇 euros △△</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. 駅・時計の時間表現モード用オプション -->
+        <div id="optionsTime" class="hidden space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-bold text-slate-500">時間表現のバリエーション</label>
+            <span class="text-[10px] text-rose-600 font-semibold">moins le quart（15分前）に注意！</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl" id="timeStyleSelector">
+            <button type="button" data-timestyle="all" class="time-style-btn py-1.5 px-1 text-xs font-bold rounded-lg bg-white text-[#002395] shadow-sm transition cursor-pointer">
+              すべてミックス
+            </button>
+            <button type="button" data-timestyle="idiom" class="time-style-btn py-1.5 px-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              慣用表現重視<br><span class="text-[10px] font-normal text-slate-400">et demie / moins</span>
+            </button>
+            <button type="button" data-timestyle="digital" class="time-style-btn py-1.5 px-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              24時間・駅放送<br><span class="text-[10px] font-normal text-slate-400">18 heures 30</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. 弱点克服・復習モード用オプション -->
+        <div id="optionsReview" class="hidden">
+          <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-3 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-rose-900">保存された苦手リスト: <span id="weakListCountText" class="text-sm font-extrabold">0</span> 問</p>
+              <p class="text-[11px] text-rose-700 mt-0.5">クイズで正解するとリストから自動解除されます</p>
+            </div>
+            <button type="button" id="clearWeakListBtn" class="text-[11px] font-bold text-rose-600 hover:text-rose-800 bg-white border border-rose-200 px-2.5 py-1.5 rounded-xl shadow-sm transition cursor-pointer">
+              履歴を全消去
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- メイン問題・解答表示カード -->
+      <div class="p-5 sm:p-6">
+        <div class="relative bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200 rounded-2xl p-5 text-center min-h-[270px] flex flex-col items-center justify-center transition-all">
+          
+          <!-- 再生中バッジ -->
+          <div id="speakingBadge" class="hidden absolute top-3 right-3 flex items-center gap-1.5 bg-blue-100 text-[#002395] text-xs font-bold px-2.5 py-1 rounded-full">
+            <span class="w-2 h-2 bg-[#002395] rounded-full animate-ping"></span>
+            再生中...
+          </div>
+
+          <!-- 復習モードバッジ -->
+          <div id="reviewItemTag" class="hidden absolute top-3 left-3 bg-rose-100 text-rose-700 text-[10px] font-extrabold px-2.5 py-1 rounded-full">
+            苦手復習中
+          </div>
+
+          <!-- 初期状態メッセージ -->
+          <div id="initialPrompt" class="text-slate-400 py-4">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-[#002395]">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+            </div>
+            <p class="text-sm font-bold text-slate-700">下の青いボタンを押してリスニング開始</p>
+            <p class="text-xs text-slate-400 mt-1">ネイティブ発音のフランス語音声が再生されます</p>
+          </div>
+
+          <!-- 復習リストが空のときの表示 -->
+          <div id="emptyReviewPrompt" class="hidden text-slate-500 py-4">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <p class="text-sm font-bold text-slate-800">現在、苦手リストに問題はありません！</p>
+            <p class="text-xs text-slate-500 mt-1">他のモードでクイズに挑戦して間違えると、ここに自動登録されます。</p>
+          </div>
+
+          <!-- 解答表示エリア -->
+          <div id="answerDisplayArea" class="hidden w-full">
+            <!-- 正誤フィードバックバナー -->
+            <div id="quizFeedbackBanner" class="hidden mb-2.5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold"></div>
+
+            <!-- 正解の数値表示（例: 24 ans / 14€50 / 09:45） -->
+            <div class="flex items-baseline justify-center gap-2 mb-1.5">
+              <span id="answerMainValue" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">--</span>
+              <span id="answerSubUnit" class="text-xl sm:text-2xl font-bold text-[#ED2939]"></span>
+            </div>
+
+            <!-- 日本語訳（会話文・時間補足など） -->
+            <div id="japaneseMeaning" class="text-xs font-bold text-slate-500 mb-2.5"></div>
+            
+            <!-- フランス語フルスペル -->
+            <div id="frenchText" class="text-lg sm:text-xl font-bold text-[#002395] mb-1 px-2 leading-snug">
+              --
+            </div>
+
+            <!-- カタカナ発音目安 -->
+            <div id="kanaText" class="text-xs font-medium text-slate-500 mb-3">
+              --
+            </div>
+
+            <!-- リエゾン・文法解説バッジ -->
+            <div id="logicNote" class="hidden inline-block text-left bg-blue-50/95 border border-blue-200 text-slate-700 text-xs px-3.5 py-2.5 rounded-xl leading-relaxed max-w-md">
+              --
+            </div>
+          </div>
+
+          <!-- クイズモード時の解答入力フォーム -->
+          <div id="quizInputArea" class="hidden w-full">
+            <p id="quizPromptInstruction" class="text-xs font-bold text-slate-500 mb-3">聞き取った内容を解答してください</p>
+            
+            <div class="max-w-xs mx-auto space-y-3">
+              
+              <!-- パターンA: 基本トレーニング用入力（数字 + 単位ボタン） -->
+              <div id="inputGroupBasic" class="space-y-2.5">
+                <input type="number" id="quizNumberInput" min="1" max="100" inputmode="numeric" placeholder="数字 (1〜100)"
+                  class="w-full text-center text-2xl font-extrabold py-2.5 px-4 bg-white border-2 border-slate-300 focus:border-[#002395] focus:outline-none rounded-xl text-slate-900 placeholder:text-sm placeholder:font-normal placeholder:text-slate-400">
+                <div class="grid grid-cols-3 gap-1.5" id="quizUnitChoices">
+                  <button type="button" data-choice="ans" class="quiz-unit-choice py-2 px-1 text-xs font-bold rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-blue-300 transition cursor-pointer">
+                    ans<br><span class="text-[10px] font-normal text-slate-400">年齢</span>
+                  </button>
+                  <button type="button" data-choice="euros" class="quiz-unit-choice py-2 px-1 text-xs font-bold rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-blue-300 transition cursor-pointer">
+                    euros<br><span class="text-[10px] font-normal text-slate-400">金額</span>
+                  </button>
+                  <button type="button" data-choice="heure" class="quiz-unit-choice py-2 px-1 text-xs font-bold rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-blue-300 transition cursor-pointer">
+                    heure(s)<br><span class="text-[10px] font-normal text-slate-400">時間</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- パターンB: カフェお会計用入力（ユーロ + サンチーム） -->
+              <div id="inputGroupCafe" class="hidden">
+                <div class="flex items-center justify-center gap-2">
+                  <div class="flex-1">
+                    <label class="text-[10px] font-bold text-slate-400 block mb-1">ユーロ (€)</label>
+                    <input type="number" id="quizEuroInput" min="0" max="100" inputmode="numeric" placeholder="例: 14"
+                      class="w-full text-center text-2xl font-extrabold py-2.5 px-2 bg-white border-2 border-slate-300 focus:border-[#002395] focus:outline-none rounded-xl text-slate-900 placeholder:text-sm placeholder:font-normal">
+                  </div>
+                  <span class="text-2xl font-extrabold text-slate-400 pt-4">€</span>
+                  <div class="flex-1">
+                    <label class="text-[10px] font-bold text-slate-400 block mb-1">サンチーム</label>
+                    <input type="number" id="quizCentimeInput" min="0" max="99" inputmode="numeric" placeholder="00〜95"
+                      class="w-full text-center text-2xl font-extrabold py-2.5 px-2 bg-white border-2 border-slate-300 focus:border-[#002395] focus:outline-none rounded-xl text-slate-900 placeholder:text-sm placeholder:font-normal">
+                  </div>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-1.5">※端数がない場合はサンチーム欄を「0」または空欄でOK</p>
+              </div>
+
+              <!-- パターンC: 駅・時計の時間表現用入力（時 : 分） -->
+              <div id="inputGroupTime" class="hidden">
+                <div class="flex items-center justify-center gap-2">
+                  <div class="flex-1">
+                    <label class="text-[10px] font-bold text-slate-400 block mb-1">時 (0〜23)</label>
+                    <input type="number" id="quizHourInput" min="0" max="24" inputmode="numeric" placeholder="例: 9"
+                      class="w-full text-center text-2xl font-extrabold py-2.5 px-2 bg-white border-2 border-slate-300 focus:border-[#002395] focus:outline-none rounded-xl text-slate-900 placeholder:text-sm placeholder:font-normal">
+                  </div>
+                  <span class="text-2xl font-extrabold text-slate-400 pt-4">:</span>
+                  <div class="flex-1">
+                    <label class="text-[10px] font-bold text-slate-400 block mb-1">分 (00〜59)</label>
+                    <input type="number" id="quizMinuteInput" min="0" max="59" inputmode="numeric" placeholder="例: 45"
+                      class="w-full text-center text-2xl font-extrabold py-2.5 px-2 bg-white border-2 border-slate-300 focus:border-[#002395] focus:outline-none rounded-xl text-slate-900 placeholder:text-sm placeholder:font-normal">
+                  </div>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-1.5">※正午(midi)は 12:00、深夜(minuit)は 0:00 で入力</p>
+              </div>
+
+              <!-- 答え合わせ ＆ ギブアップボタン -->
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button id="checkAnswerBtn" type="button" class="py-2.5 px-3 bg-[#ED2939] hover:bg-red-600 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm active:scale-95 transition cursor-pointer">
+                  答え合わせ
+                </button>
+                <button id="revealBtn" type="button" class="py-2.5 px-3 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm rounded-xl border border-slate-300 active:scale-95 transition cursor-pointer">
+                  答えを見る
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- コントロールバー（3段階再生スピード ＆ リスニングクイズON/OFF） -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <!-- 3段階スピード切替 -->
+          <div class="sm:col-span-7 bg-slate-50 border border-slate-200/80 rounded-2xl p-2 flex flex-col justify-between">
+            <span class="text-[10px] font-bold text-slate-400 mb-1 px-1">音声スピード（3段階）</span>
+            <div class="grid grid-cols-3 gap-1 bg-slate-200/70 p-0.5 rounded-xl" id="speedSelector">
+              <button type="button" data-rate="0.75" class="speed-btn py-1.5 text-[11px] font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                ゆっくり
+              </button>
+              <button type="button" data-rate="1.0" class="speed-btn py-1.5 text-[11px] font-bold rounded-lg bg-white text-[#002395] shadow-sm transition cursor-pointer">
+                標準 1.0x
+              </button>
+              <button type="button" data-rate="1.18" class="speed-btn py-1.5 text-[11px] font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                現地早口
+              </button>
+            </div>
+          </div>
+
+          <!-- リスニングクイズモード切替 -->
+          <div class="sm:col-span-5 bg-slate-50 border border-slate-200/80 rounded-2xl p-2 flex flex-col justify-between">
+            <span class="text-[10px] font-bold text-slate-400 mb-1 px-1">ディクテーション入力</span>
+            <button type="button" id="quizModeToggle" aria-pressed="true" class="w-full py-1.5 px-3 rounded-xl border border-blue-400 bg-blue-50/70 flex items-center justify-between transition cursor-pointer">
+              <span id="quizModeLabel" class="text-xs font-bold text-[#002395]">クイズ入力: ON</span>
+              <span id="quizModeDot" class="w-3.5 h-3.5 rounded-full bg-[#002395] transition-colors"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- メインアクションボタン群 -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <!-- 次の問題を再生 -->
+          <button type="button" id="nextRandomBtn" class="sm:col-span-8 relative py-4 px-5 bg-[#002395] hover:bg-blue-900 active:scale-[0.98] text-white font-bold text-base rounded-2xl shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2 transition cursor-pointer">
+            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="nextBtnText">次の問題を再生</span>
+          </button>
+
+          <!-- もう一度聞く -->
+          <button type="button" id="replayBtn" disabled class="sm:col-span-4 py-3.5 sm:py-4 px-4 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none active:scale-[0.98] text-slate-800 font-bold text-sm rounded-2xl border-2 border-slate-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-5 h-5 text-[#002395] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>もう一度聞く</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="text-center py-3 px-4 text-[11px] text-slate-400">
+    フランス語 数字・時間・お会計リスニング完全攻略アプリ
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 特典教材：フランス語数字・発音ルール攻略チートシート（モーダル） -->
+  <!-- ===================================================================== -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white w-full max-w-2xl max-h-[88vh] rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <!-- モーダルヘッダー -->
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#002395] bg-blue-100 px-2 py-0.5 rounded-full">特典ミニ教材</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">フランス語の数字・発音ルール攻略チートシート</h2>
+        </div>
+        <button type="button" id="closeGuideBtn" class="p-2 rounded-full hover:bg-slate-200 text-slate-500 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- モーダル本文（スクロール可能） -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        
+        <!-- セクション1: 70・80・90の仕組み -->
+        <section>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2 mb-2.5">
+            <span class="w-6 h-6 rounded-lg bg-[#002395] text-white text-xs flex items-center justify-center">1</span>
+            難関「70・80・90」の計算式をマスターする
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+              <div class="font-extrabold text-[#002395] mb-1">70台 ＝ 60 ＋ (10〜19)</div>
+              <p class="text-xs text-slate-600"><strong>soixante-dix</strong> (60+10=70)<br><strong>soixante-quinze</strong> (60+15=75)<br>※「ソワサント」の後ろに10以上の数字が来たら<strong>60を足す</strong>！</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+              <div class="font-extrabold text-[#002395] mb-1">80台 ＝ 4 × 20 ＋ (1〜9)</div>
+              <p class="text-xs text-slate-600"><strong>quatre-vingts</strong> (4×20=80)<br><strong>quatre-vingt-cinq</strong> (80+5=85)<br>※81は <em>et</em> を入れず <strong>quatre-vingt-un</strong>。</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+              <div class="font-extrabold text-[#ED2939] mb-1">90台 ＝ 4 × 20 ＋ (10〜19)</div>
+              <p class="text-xs text-slate-600"><strong>quatre-vingt-dix</strong> (80+10=90)<br><strong>quatre-vingt-douze</strong> (80+12=92)<br>※「キャトルヴァン」の後ろに10以上が来たら<strong>80を足す</strong>！</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- セクション2: 音が変わる重要リエゾン -->
+        <section>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2 mb-2.5">
+            <span class="w-6 h-6 rounded-lg bg-[#002395] text-white text-xs flex items-center justify-center">2</span>
+            聞き取りの鍵！数字＋単位のリエゾン変化
+          </h3>
+          <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3.5 space-y-2 text-xs">
+            <div class="flex flex-col sm:flex-row sm:justify-between border-b border-blue-100 pb-1.5">
+              <span class="font-bold text-slate-900">① 9 (neuf) の f が [v] に濁る</span>
+              <span class="text-[#002395] font-bold">neuf ans（ヌ・ヴァン）／ neuf heures（ヌ・ヴール）</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between border-b border-blue-100 pb-1.5">
+              <span class="font-bold text-slate-900">② 2, 3, 6, 10 などの語尾 s/x が [z] に濁る</span>
+              <span class="text-[#002395] font-bold">deux euros（ドゥ・ズーロ）／ six ans（シ・ザン）</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between border-b border-blue-100 pb-1.5">
+              <span class="font-bold text-slate-900">③ 20 (vingt) や 8 (huit) の t がつながる</span>
+              <span class="text-[#002395] font-bold">vingt heures（ヴァン・トゥール）／ huit ans（ユイ・タン）</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between">
+              <span class="font-bold text-slate-900">④ 時間は女性名詞！1時と21時は une</span>
+              <span class="text-[#ED2939] font-bold">une heure（ユヌール）／ vingt et une heures</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- セクション3: カフェと時間の落とし穴 -->
+        <section>
+          <h3 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2 mb-2.5">
+            <span class="w-6 h-6 rounded-lg bg-[#ED2939] text-white text-xs flex items-center justify-center">3</span>
+            カフェのお会計＆時計表現のトラップ
+          </h3>
+          <ul class="space-y-2 text-xs bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <li><strong>・お会計の「centimes（サンチーム）」は省略される：</strong><br>
+              「12€50」は <em>douze euros cinquante</em> のように、後ろの centimes を言わずに数字だけ続けます。</li>
+            <li><strong>・最大のトラップ「moins le quart（〜時15分前）」：</strong><br>
+              <em>dix heures moins le quart</em> は「10時マイナス15分」＝ <strong>9時45分</strong> を意味します。耳で「10（dix）」と聞こえても、後ろに <em>moins</em> が続いたら1時間引くのがコツです！</li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- モーダルフッター -->
+      <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50 text-right">
+        <button type="button" id="closeGuideFooterBtn" class="py-2 px-5 bg-[#002395] hover:bg-blue-900 text-white font-bold text-xs rounded-xl transition cursor-pointer">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 0〜100までのフランス語基礎数字辞書
+    // =========================================================================
+    const FRENCH_NUMBERS = {
+      0: { fr: "zéro", kana: "ゼロ" },
+      1: { fr: "un", kana: "アン" },
+      2: { fr: "deux", kana: "ドゥ" },
+      3: { fr: "trois", kana: "トロワ" },
+      4: { fr: "quatre", kana: "キャトル" },
+      5: { fr: "cinq", kana: "サンク" },
+      6: { fr: "six", kana: "シス" },
+      7: { fr: "sept", kana: "セット" },
+      8: { fr: "huit", kana: "ユイット" },
+      9: { fr: "neuf", kana: "ヌフ" },
+      10: { fr: "dix", kana: "ディス" },
+      11: { fr: "onze", kana: "オンズ" },
+      12: { fr: "douze", kana: "ドゥーズ" },
+      13: { fr: "treize", kana: "トレーズ" },
+      14: { fr: "quatorze", kana: "キャトルズ" },
+      15: { fr: "quinze", kana: "キャンズ" },
+      16: { fr: "seize", kana: "セーズ" },
+      17: { fr: "dix-sept", kana: "ディセット" },
+      18: { fr: "dix-huit", kana: "ディズュイット" },
+      19: { fr: "dix-neuf", kana: "ディズヌフ" },
+      20: { fr: "vingt", kana: "ヴァン" },
+      21: { fr: "vingt et un", kana: "ヴァンテアン" },
+      22: { fr: "vingt-deux", kana: "ヴァン・ドゥ" },
+      23: { fr: "vingt-trois", kana: "ヴァン・トロワ" },
+      24: { fr: "vingt-quatre", kana: "ヴァン・キャトル" },
+      25: { fr: "vingt-cinq", kana: "ヴァン・サンク" },
+      26: { fr: "vingt-six", kana: "ヴァン・シス" },
+      27: { fr: "vingt-sept", kana: "ヴァン・セット" },
+      28: { fr: "vingt-huit", kana: "ヴァン・ユイット" },
+      29: { fr: "vingt-neuf", kana: "ヴァン・ヌフ" },
+      30: { fr: "trente", kana: "トラント" },
+      31: { fr: "trente et un", kana: "トランテアン" },
+      32: { fr: "trente-deux", kana: "トラント・ドゥ" },
+      33: { fr: "trente-trois", kana: "トラント・トロワ" },
+      34: { fr: "trente-quatre", kana: "トラント・キャトル" },
+      35: { fr: "trente-cinq", kana: "トラント・サンク" },
+      36: { fr: "trente-six", kana: "トラント・シス" },
+      37: { fr: "trente-sept", kana: "トラント・セット" },
+      38: { fr: "trente-huit", kana: "トラント・ユイット" },
+      39: { fr: "trente-neuf", kana: "トラント・ヌフ" },
+      40: { fr: "quarante", kana: "キャラント" },
+      41: { fr: "quarante et un", kana: "キャランテアン" },
+      42: { fr: "quarante-deux", kana: "キャラント・ドゥ" },
+      43: { fr: "quarante-trois", kana: "キャラント・トロワ" },
+      44: { fr: "quarante-quatre", kana: "キャラント・キャトル" },
+      45: { fr: "quarante-cinq", kana: "キャラント・サンク" },
+      46: { fr: "quarante-six", kana: "キャラント・シス" },
+      47: { fr: "quarante-sept", kana: "キャラント・セット" },
+      48: { fr: "quarante-huit", kana: "キャラント・ユイット" },
+      49: { fr: "quarante-neuf", kana: "キャラント・ヌフ" },
+      50: { fr: "cinquante", kana: "サンカント" },
+      51: { fr: "cinquante et un", kana: "サンカンテアン" },
+      52: { fr: "cinquante-deux", kana: "サンカント・ドゥ" },
+      53: { fr: "cinquante-trois", kana: "サンカント・トロワ" },
+      54: { fr: "cinquante-quatre", kana: "サンカント・キャトル" },
+      55: { fr: "cinquante-cinq", kana: "サンカント・サンク" },
+      56: { fr: "cinquante-six", kana: "サンカント・シス" },
+      57: { fr: "cinquante-sept", kana: "サンカント・セット" },
+      58: { fr: "cinquante-huit", kana: "サンカント・ユイット" },
+      59: { fr: "cinquante-neuf", kana: "サンカント・ヌフ" },
+      60: { fr: "soixante", kana: "ソワサント" },
+      61: { fr: "soixante et un", kana: "ソワサンテアン" },
+      62: { fr: "soixante-deux", kana: "ソワサント・ドゥ" },
+      63: { fr: "soixante-trois", kana: "ソワサント・トロワ" },
+      64: { fr: "soixante-quatre", kana: "ソワサント・キャトル" },
+      65: { fr: "soixante-cinq", kana: "ソワサント・サンク" },
+      66: { fr: "soixante-six", kana: "ソワサント・シス" },
+      67: { fr: "soixante-sept", kana: "ソワサント・セット" },
+      68: { fr: "soixante-huit", kana: "ソワサント・ユイット" },
+      69: { fr: "soixante-neuf", kana: "ソワサント・ヌフ" },
+      70: { fr: "soixante-dix", kana: "ソワサント・ディス", note: "60 + 10 の仕組み" },
+      71: { fr: "soixante et onze", kana: "ソワサンテ・オンズ", note: "60 + 11 (et が入る)" },
+      72: { fr: "soixante-douze", kana: "ソワサント・ドゥーズ", note: "60 + 12 の仕組み" },
+      73: { fr: "soixante-treize", kana: "ソワサント・トレーズ", note: "60 + 13 の仕組み" },
+      74: { fr: "soixante-quatorze", kana: "ソワサント・キャトルズ", note: "60 + 14 の仕組み" },
+      75: { fr: "soixante-quinze", kana: "ソワサント・キャンズ", note: "60 + 15 の仕組み" },
+      76: { fr: "soixante-seize", kana: "ソワサント・セーズ", note: "60 + 16 の仕組み" },
+      77: { fr: "soixante-dix-sept", kana: "ソワサント・ディセット", note: "60 + 17 の仕組み" },
+      78: { fr: "soixante-dix-huit", kana: "ソワサント・ディズュイット", note: "60 + 18 の仕組み" },
+      79: { fr: "soixante-dix-neuf", kana: "ソワサント・ディズヌフ", note: "60 + 19 の仕組み" },
+      80: { fr: "quatre-vingts", kana: "キャトル・ヴァン", note: "4 × 20 (単体では最後に s)" },
+      81: { fr: "quatre-vingt-un", kana: "キャトル・ヴァン・アン", note: "4 × 20 + 1 (et なし・s なし)" },
+      82: { fr: "quatre-vingt-deux", kana: "キャトル・ヴァン・ドゥ", note: "4 × 20 + 2" },
+      83: { fr: "quatre-vingt-trois", kana: "キャトル・ヴァン・トロワ", note: "4 × 20 + 3" },
+      84: { fr: "quatre-vingt-quatre", kana: "キャトル・ヴァン・キャトル", note: "4 × 20 + 4" },
+      85: { fr: "quatre-vingt-cinq", kana: "キャトル・ヴァン・サンク", note: "4 × 20 + 5" },
+      86: { fr: "quatre-vingt-six", kana: "キャトル・ヴァン・シス", note: "4 × 20 + 6" },
+      87: { fr: "quatre-vingt-sept", kana: "キャトル・ヴァン・セット", note: "4 × 20 + 7" },
+      88: { fr: "quatre-vingt-huit", kana: "キャトル・ヴァン・ユイット", note: "4 × 20 + 8" },
+      89: { fr: "quatre-vingt-neuf", kana: "キャトル・ヴァン・ヌフ", note: "4 × 20 + 9" },
+      90: { fr: "quatre-vingt-dix", kana: "キャトル・ヴァン・ディス", note: "4 × 20 + 10 の仕組み" },
+      91: { fr: "quatre-vingt-onze", kana: "キャトル・ヴァン・オンズ", note: "4 × 20 + 11 (et なし)" },
+      92: { fr: "quatre-vingt-douze", kana: "キャトル・ヴァン・ドゥーズ", note: "4 × 20 + 12 の仕組み" },
+      93: { fr: "quatre-vingt-treize", kana: "キャトル・ヴァン・トレーズ", note: "4 × 20 + 13 の仕組み" },
+      94: { fr: "quatre-vingt-quatorze", kana: "キャトル・ヴァン・キャトルズ", note: "4 × 20 + 14 の仕組み" },
+      95: { fr: "quatre-vingt-quinze", kana: "キャトル・ヴァン・キャンズ", note: "4 × 20 + 15 の仕組み" },
+      96: { fr: "quatre-vingt-seize", kana: "キャトル・ヴァン・セーズ", note: "4 × 20 + 16 の仕組み" },
+      97: { fr: "quatre-vingt-dix-sept", kana: "キャトル・ヴァン・ディセット", note: "4 × 20 + 17 の仕組み" },
+      98: { fr: "quatre-vingt-dix-huit", kana: "キャトル・ヴァン・ディズュイット", note: "4 × 20 + 18 の仕組み" },
+      99: { fr: "quatre-vingt-dix-neuf", kana: "キャトル・ヴァン・ディズヌフ", note: "4 × 20 + 19 の仕組み" },
+      100: { fr: "cent", kana: "サン" }
+    };
+
+    // カフェで頻出するサンチーム端数リスト
+    const COMMON_CENTIMES = [0, 10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 85, 90, 95];
+
+    // =========================================================================
+    // 2. 問題データ生成ビルダー（基本 / カフェお会計 / 駅・時計表現）
+    // =========================================================================
+
+    // (A) 基本トレーニング問題生成
+    function createBasicQuestion(num, unitCategory) {
+      const base = FRENCH_NUMBERS[num];
+      let frNum = base.fr;
+      let unitLabel = "";
+      let kanaUnit = "";
+      let tips = [];
+
+      if (base.note) tips.push(base.note);
+
+      const lastDigit = num % 10;
+      const lastTwo = num % 100;
+
+      if (unitCategory === 'ans') {
+        unitLabel = num === 1 ? "an" : "ans";
+        if (num === 1 || (lastDigit === 1 && ![11, 71, 91].includes(lastTwo))) {
+          kanaUnit = "アン・ナン（[n]のリエゾン）";
+          tips.push("un + ans は [アン・ナン] と n の音がつながります");
+        } else if ([2, 3, 6, 10].includes(lastDigit) || [12, 13, 16, 17, 18, 19, 70, 72, 73, 76, 77, 78, 79, 90, 92, 93, 96, 97, 98, 99].includes(lastTwo) || num === 80) {
+          kanaUnit = "ザン（[z]のリエゾン）";
+          tips.push("語尾の s / x が後ろの母音とつながり「ザン [z]」と濁ります");
+        } else if (lastDigit === 9 || [19, 79, 99].includes(lastTwo)) {
+          kanaUnit = "ヴァン（f → [v] に変化）";
+          tips.push("neuf + ans は f が濁音化し「ヌ・ヴァン [v]」と発音されます");
+        } else if (num === 20 || (lastDigit === 7 && ![17, 77, 97].includes(lastTwo)) || lastDigit === 8) {
+          kanaUnit = "タン（[t]のリエゾン）";
+          tips.push("語尾の t の音がつながり「タン [t]」と発音されます");
+        } else {
+          kanaUnit = "アン";
+        }
+      } else if (unitCategory === 'euros') {
+        unitLabel = num === 1 ? "euro" : "euros";
+        if (num === 1 || (lastDigit === 1 && ![11, 71, 91].includes(lastTwo))) {
+          kanaUnit = "ヌロ（[n]のリエゾン）";
+          tips.push("un + euro は [アン・ヌロ] と n の音がつながります");
+        } else if ([2, 3, 6, 10].includes(lastDigit) || [12, 13, 16, 17, 18, 19, 70, 72, 73, 76, 77, 78, 79, 90, 92, 93, 96, 97, 98, 99].includes(lastTwo) || num === 80) {
+          kanaUnit = "ズーロ（[z]のリエゾン）";
+          tips.push("語尾の s / x が後ろの母音とつながり「ズーロ [z]」と濁ります");
+        } else if (lastDigit === 9 || [19, 79, 99].includes(lastTwo)) {
+          kanaUnit = "ヴーロ（f → [v] に変化）";
+          tips.push("neuf + euros は f が濁音化し「ヌ・ヴーロ [v]」と発音されます");
+        } else if (num === 20 || (lastDigit === 7 && ![17, 77, 97].includes(lastTwo)) || lastDigit === 8) {
+          kanaUnit = "トゥーロ（[t]のリエゾン）";
+          tips.push("語尾の t の音がつながり「トゥーロ [t]」と発音されます");
+        } else {
+          kanaUnit = "ウーロ";
+        }
+      } else if (unitCategory === 'heure') {
+        unitLabel = num === 1 ? "heure" : "heures";
+        if (num === 1) {
+          frNum = "une";
+          kanaUnit = "ユヌール（女性形 une）";
+          tips.push("heure は女性名詞のため、1時は女性形の「une heure（ユヌール）」になります");
+        } else if (num === 21) {
+          frNum = "vingt et une";
+          kanaUnit = "ヴァンテユヌール（女性形 une）";
+          tips.push("21時も女性形 une を使い「vingt et une heures」となります");
+        } else if ([2, 3, 6, 10, 12, 13, 16, 17, 18, 19, 22, 23].includes(num)) {
+          kanaUnit = "ズール（[z]のリエゾン）";
+          tips.push("無音の h のため母音扱いとなり、前の s / x とつながって「ズール [z]」と発音されます");
+        } else if (num === 9) {
+          kanaUnit = "ヴール（f → [v] に変化）";
+          tips.push("neuf + heures は f が濁音化し「ヌ・ヴール [v]」と発音されます");
+        } else if ([7, 8, 20].includes(num)) {
+          kanaUnit = "トゥール（[t]のリエゾン）";
+          tips.push("語尾の t の音がつながり「トゥール [t]」と発音されます");
+        } else {
+          kanaUnit = "ウール";
+        }
+      }
+
+      const speechText = `${frNum} ${unitLabel}`;
+      const baseKana = (num === 1 && unitCategory === 'heure') ? "ユヌ" : ((num === 21 && unitCategory === 'heure') ? "ヴァンテユヌ" : base.kana);
+      const unitJaMap = { ans: "歳", euros: "ユーロ", heure: "時" };
+
+      return {
+        id: `basic-${unitCategory}-${num}`,
+        mode: 'basic',
+        answerMain: `${num}`,
+        answerSub: unitLabel,
+        jaMeaning: `${num}${unitJaMap[unitCategory]}`,
+        speechText,
+        displayFrench: speechText,
+        kana: `${baseKana}・${kanaUnit}`,
+        note: tips.join(" ／ "),
+        data: { number: num, unitCategory }
+      };
+    }
+
+    // (B) カフェ・お会計モード問題生成（ユーロ + サンチーム）
+    function createCafeQuestion(style) {
+      const euros = Math.floor(Math.random() * 85) + 1; // 1〜85ユーロ
+      const centimes = COMMON_CENTIMES[Math.floor(Math.random() * COMMON_CENTIMES.length)];
+
+      const euroBase = FRENCH_NUMBERS[euros];
+      const euroWord = euros === 1 ? "euro" : "euros";
+      const amountFr = centimes === 0
+        ? `${euroBase.fr} ${euroWord}`
+        : `${euroBase.fr} ${euroWord} ${FRENCH_NUMBERS[centimes].fr}`;
+
+      const amountKana = centimes === 0
+        ? `${euroBase.kana}・${euros === 1 ? 'ヌロ' : 'ウーロ'}`
+        : `${euroBase.kana}・${euros === 1 ? 'ヌロ' : 'ウーロ'}・${FRENCH_NUMBERS[centimes].kana}`;
+
+      const templates = [
+        { prefixFr: "Ça fait ", suffixFr: ", s'il vous plaît.", ja: "お会計は〜になります（お願いします）。", prefixKana: "サ・フェ ", suffixKana: " シルヴプレ" },
+        { prefixFr: "Ça vous fera ", suffixFr: ".", ja: "全部で〜になります。", prefixKana: "サ・ヴ・フラ ", suffixKana: "" },
+        { prefixFr: "L'addition est de ", suffixFr: ".", ja: "お勘定は〜です。", prefixKana: "ラディシオン・エ・ドゥ ", suffixKana: "" },
+        { prefixFr: "Alors, ", suffixFr: " au total.", ja: "えっと、合計で〜です。", prefixKana: "アロール ", suffixKana: " オ・トタル" }
+      ];
+
+      let speechText = amountFr;
+      let displayFrench = amountFr;
+      let fullKana = amountKana;
+      let jaMeaning = `お会計: ${euros}ユーロ${centimes > 0 ? centimes + 'サンチーム' : 'ちょうど'}`;
+
+      if (style === 'phrase') {
+        const tpl = templates[Math.floor(Math.random() * templates.length)];
+        speechText = `${tpl.prefixFr}${amountFr}${tpl.suffixFr}`;
+        displayFrench = speechText;
+        fullKana = `${tpl.prefixKana}${amountKana}${tpl.suffixKana}`;
+        jaMeaning = `${tpl.ja}（${euros}€${String(centimes).padStart(2, '0')}）`;
+      }
+
+      let tips = [];
+      if (euroBase.note) tips.push(euroBase.note);
+      if (centimes > 0 && FRENCH_NUMBERS[centimes].note) tips.push(`端数: ${FRENCH_NUMBERS[centimes].note}`);
+      tips.push("会話では後ろの「centimes（サンチーム）」は省略され、euros の直後に数字が続きます");
+
+      const formattedCentimes = String(centimes).padStart(2, '0');
+
+      return {
+        id: `cafe-${euros}-${centimes}`,
+        mode: 'cafe',
+        answerMain: `${euros} € ${formattedCentimes}`,
+        answerSub: "",
+        jaMeaning,
+        speechText,
+        displayFrench,
+        kana: fullKana,
+        note: tips.join(" ／ "),
+        data: { euros, centimes }
+      };
+    }
+
+    // (C) 駅・時計の時間表現モード問題生成（et demie / et quart / moins le quart / 24h）
+    function createTimeQuestion(style) {
+      // 出題パターンの決定
+      const idiomTypes = ['demie', 'quart', 'moins_quart', 'exact', 'noon_midnight'];
+      const digitalTypes = ['digital_24h', 'digital_24h', 'exact'];
+
+      let chosenType;
+      if (style === 'idiom') {
+        chosenType = idiomTypes[Math.floor(Math.random() * idiomTypes.length)];
+      } else if (style === 'digital') {
+        chosenType = digitalTypes[Math.floor(Math.random() * digitalTypes.length)];
+      } else {
+        const pool = [...idiomTypes, 'digital_24h', 'digital_24h'];
+        chosenType = pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      let hour24 = 0;
+      let minute = 0;
+      let frPhrase = "";
+      let kanaPhrase = "";
+      let jaText = "";
+      let tips = [];
+
+      // 1〜12時のベースフレーズ取得ヘルパー
+      const getHour12Fr = (h) => {
+        if (h === 1) return { fr: "une heure", kana: "ユヌール" };
+        return { fr: `${FRENCH_NUMBERS[h].fr} heures`, kana: `${FRENCH_NUMBERS[h].kana}・ウール` };
+      };
+
+      // 0〜23時の24時間ベースフレーズ取得ヘルパー
+      const getHour24Fr = (h) => {
+        if (h === 0) return { fr: "zéro heure", kana: "ゼロ・ウール" };
+        if (h === 1) return { fr: "une heure", kana: "ユヌール" };
+        if (h === 21) return { fr: "vingt et une heures", kana: "ヴァンテユヌール" };
+        return { fr: `${FRENCH_NUMBERS[h].fr} heures`, kana: `${FRENCH_NUMBERS[h].kana}・ウール` };
+      };
+
+      if (chosenType === 'noon_midnight') {
+        const sub = Math.floor(Math.random() * 4);
+        if (sub === 0) {
+          hour24 = 12; minute = 0;
+          frPhrase = "midi"; kanaPhrase = "ミディ"; jaText = "正午（12時00分）";
+          tips.push("12時は douze heures ではなく「midi（ミディ）」と言うのが一般的です");
+        } else if (sub === 1) {
+          hour24 = 12; minute = 30;
+          frPhrase = "midi et demi"; kanaPhrase = "ミディ・エ・ドゥミ"; jaText = "12時30分（正午過ぎ）";
+          tips.push("midi（正午）と minuit（深夜0時）は男性名詞扱いなので、demi に e がつきません");
+        } else if (sub === 2) {
+          hour24 = 0; minute = 0;
+          frPhrase = "minuit"; kanaPhrase = "ミニュイ"; jaText = "深夜0時（0時00分）";
+          tips.push("深夜0時は「minuit（ミニュイ）」と表現します（入力は 0 : 00）");
+        } else {
+          hour24 = 0; minute = 30;
+          frPhrase = "minuit et demi"; kanaPhrase = "ミニュイ・エ・ドゥミ"; jaText = "深夜0時30分";
+          tips.push("深夜0時30分は「minuit et demi」と言います（入力は 0 : 30）");
+        }
+      } else if (chosenType === 'demie') {
+        const h12 = Math.floor(Math.random() * 11) + 1; // 1〜11時
+        hour24 = h12;
+        minute = 30;
+        const hObj = getHour12Fr(h12);
+        frPhrase = `${hObj.fr} et demie`;
+        kanaPhrase = `${hObj.kana}・エ・ドゥミ`;
+        jaText = `${h12}時30分（〜時半）`;
+        tips.push("「et demie（エ・ドゥミ）」は「〜時半（30分）」を表す超頻出表現です");
+      } else if (chosenType === 'quart') {
+        const h12 = Math.floor(Math.random() * 11) + 1;
+        hour24 = h12;
+        minute = 15;
+        const hObj = getHour12Fr(h12);
+        frPhrase = `${hObj.fr} et quart`;
+        kanaPhrase = `${hObj.kana}・エ・カール`;
+        jaText = `${h12}時15分（15分過ぎ）`;
+        tips.push("quart（カール）は「4分の1（15分）」を意味し、et quart で「〜時15分」になります");
+      } else if (chosenType === 'moins_quart') {
+        // 次の時間から15分引く（例: dix heures moins le quart = 9:45）
+        const nextH12 = Math.floor(Math.random() * 11) + 2; // 2〜12時
+        hour24 = nextH12 - 1;
+        minute = 45;
+        const nextHStr = nextH12 === 12 ? "midi" : getHour12Fr(nextH12).fr;
+        const nextHKana = nextH12 === 12 ? "ミディ" : getHour12Fr(nextH12).kana;
+        frPhrase = `${nextHStr} moins le quart`;
+        kanaPhrase = `${nextHKana}・モワン・ル・カール`;
+        jaText = `${hour24}時45分（${nextH12}時15分前）`;
+        tips.push(`重要トラップ！「${nextH12}時マイナス15分」という意味なので、実際の時刻は【${hour24}時45分】になります`);
+      } else if (chosenType === 'exact') {
+        const h = Math.floor(Math.random() * 23) + 1;
+        hour24 = h;
+        minute = 0;
+        const hObj = getHour24Fr(h);
+        frPhrase = `${hObj.fr} pile`;
+        kanaPhrase = `${hObj.kana}・ピル`;
+        jaText = `${h}時ちょうど`;
+        tips.push("「pile（ピル）」をつけると「〜時ちょうど（ぴったり）」というニュアンスになります");
+      } else {
+        // digital_24h（駅のアナウンスや公式時刻：例 18 heures 40）
+        const h = Math.floor(Math.random() * 23) + 1;
+        const minPool = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+        const m = minPool[Math.floor(Math.random() * minPool.length)];
+        hour24 = h;
+        minute = m;
+        const hObj = getHour24Fr(h);
+        frPhrase = `${hObj.fr} ${FRENCH_NUMBERS[m].fr}`;
+        kanaPhrase = `${hObj.kana}・${FRENCH_NUMBERS[m].kana}`;
+        jaText = `${h}時${String(m).padStart(2, '0')}分（24時間表記）`;
+        if (FRENCH_NUMBERS[m].note) tips.push(`分の数字: ${FRENCH_NUMBERS[m].note}`);
+        tips.push("駅や空港のアナウンスでは 24時間制＋分の数字 をそのまま続けて読み上げます");
+      }
+
+      const formattedTime = `${String(hour24).padStart(2, '0')} : ${String(minute).padStart(2, '0')}`;
+
+      return {
+        id: `time-${chosenType}-${hour24}-${minute}`,
+        mode: 'time',
+        answerMain: formattedTime,
+        answerSub: "",
+        jaMeaning: jaText,
+        speechText: `Il est ${frPhrase}.`,
+        displayFrench: `Il est ${frPhrase}.`,
+        kana: `イレ・${kanaPhrase}`,
+        note: tips.join(" ／ "),
+        data: { hour: hour24, minute }
+      };
+    }
+
+    // =========================================================================
+    // 3. アプリケーション状態管理 ＆ localStorage（苦手リスト保存）
+    // =========================================================================
+    const STORAGE_KEY = 'french_numbers_weak_items_v1';
+
+    const state = {
+      activeTab: 'basic',       // 'basic' | 'cafe' | 'time' | 'review'
+      currentItem: null,
+      speechRate: 1.0,
+      isQuizMode: true,         // 実践教材のため初期ON
+      isRevealed: false,
+      selectedUnitMode: 'mix',  // 'mix' | 'ans' | 'euros' | 'heure'
+      selectedRange: 'all',     // 'all' | 'basic' | 'mid' | 'hard'
+      cafeStyle: 'phrase',      // 'phrase' | 'simple'
+      timeStyle: 'all',         // 'all' | 'idiom' | 'digital'
+      selectedQuizUnit: null,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      streakCount: 0,
+      weakItems: [],            // 間違えた問題の配列
+      frenchVoice: null
+    };
+
+    function loadWeakItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state.weakItems = JSON.parse(raw);
+        }
+      } catch (e) {
+        console.warn("localStorage load error:", e);
+        state.weakItems = [];
+      }
+      updateWeakBadges();
+    }
+
+    function saveWeakItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.weakItems));
+      } catch (e) {
+        console.warn("localStorage save error:", e);
+      }
+      updateWeakBadges();
+    }
+
+    function addWeakItem(item) {
+      if (!item) return;
+      const exists = state.weakItems.some(w => w.id === item.id);
+      if (!exists) {
+        state.weakItems.unshift(item);
+        // 最大50問まで保持
+        if (state.weakItems.length > 50) state.weakItems.pop();
+        saveWeakItems();
+      }
+    }
+
+    function removeWeakItem(itemId) {
+      state.weakItems = state.weakItems.filter(w => w.id !== itemId);
+      saveWeakItems();
+    }
+
+    // =========================================================================
+    // 4. DOM要素の取得
+    // =========================================================================
+    const els = {
+      modeTabs: document.querySelectorAll('.mode-tab'),
+      weakCountBadge: document.getElementById('weakCountBadge'),
+      weakListCountText: document.getElementById('weakListCountText'),
+      clearWeakListBtn: document.getElementById('clearWeakListBtn'),
+      optionsBasic: document.getElementById('optionsBasic'),
+      optionsCafe: document.getElementById('optionsCafe'),
+      optionsTime: document.getElementById('optionsTime'),
+      optionsReview: document.getElementById('optionsReview'),
+      unitButtons: document.querySelectorAll('.unit-btn'),
+      rangeButtons: document.querySelectorAll('.range-btn'),
+      heureRangeNote: document.getElementById('heureRangeNote'),
+      cafeStyleButtons: document.querySelectorAll('.cafe-style-btn'),
+      timeStyleButtons: document.querySelectorAll('.time-style-btn'),
+      streakCount: document.getElementById('streakCount'),
+      accuracyRate: document.getElementById('accuracyRate'),
+      speechAlert: document.getElementById('speechAlert'),
+      speechAlertText: document.getElementById('speechAlertText'),
+      speakingBadge: document.getElementById('speakingBadge'),
+      reviewItemTag: document.getElementById('reviewItemTag'),
+      initialPrompt: document.getElementById('initialPrompt'),
+      emptyReviewPrompt: document.getElementById('emptyReviewPrompt'),
+      answerDisplayArea: document.getElementById('answerDisplayArea'),
+      quizFeedbackBanner: document.getElementById('quizFeedbackBanner'),
+      answerMainValue: document.getElementById('answerMainValue'),
+      answerSubUnit: document.getElementById('answerSubUnit'),
+      japaneseMeaning: document.getElementById('japaneseMeaning'),
+      frenchText: document.getElementById('frenchText'),
+      kanaText: document.getElementById('kanaText'),
+      logicNote: document.getElementById('logicNote'),
+      quizInputArea: document.getElementById('quizInputArea'),
+      quizPromptInstruction: document.getElementById('quizPromptInstruction'),
+      inputGroupBasic: document.getElementById('inputGroupBasic'),
+      inputGroupCafe: document.getElementById('inputGroupCafe'),
+      inputGroupTime: document.getElementById('inputGroupTime'),
+      quizNumberInput: document.getElementById('quizNumberInput'),
+      quizUnitChoices: document.querySelectorAll('.quiz-unit-choice'),
+      quizEuroInput: document.getElementById('quizEuroInput'),
+      quizCentimeInput: document.getElementById('quizCentimeInput'),
+      quizHourInput: document.getElementById('quizHourInput'),
+      quizMinuteInput: document.getElementById('quizMinuteInput'),
+      checkAnswerBtn: document.getElementById('checkAnswerBtn'),
+      revealBtn: document.getElementById('revealBtn'),
+      speedButtons: document.querySelectorAll('.speed-btn'),
+      quizModeToggle: document.getElementById('quizModeToggle'),
+      quizModeLabel: document.getElementById('quizModeLabel'),
+      quizModeDot: document.getElementById('quizModeDot'),
+      nextRandomBtn: document.getElementById('nextRandomBtn'),
+      nextBtnText: document.getElementById('nextBtnText'),
+      replayBtn: document.getElementById('replayBtn'),
+      openGuideBtn: document.getElementById('openGuideBtn'),
+      guideModal: document.getElementById('guideModal'),
+      closeGuideBtn: document.getElementById('closeGuideBtn'),
+      closeGuideFooterBtn: document.getElementById('closeGuideFooterBtn')
+    };
+
+    function updateWeakBadges() {
+      const count = state.weakItems.length;
+      els.weakCountBadge.textContent = count;
+      els.weakListCountText.textContent = count;
+    }
+
+    function updateScoreUI() {
+      els.streakCount.textContent = state.streakCount;
+      if (state.totalAnswered === 0) {
+        els.accuracyRate.textContent = "--%";
+      } else {
+        const pct = Math.round((state.totalCorrect / state.totalAnswered) * 100);
+        els.accuracyRate.textContent = `${pct}%`;
+      }
+    }
+
+    // =========================================================================
+    // 5. Web Speech API（フランス語音声）の初期化と再生
+    // =========================================================================
+    function initSpeechSynthesis() {
+      if (!('speechSynthesis' in window)) {
+        showSpeechAlert("お使いのブラウザは音声合成機能に対応していません。最新のSafariまたはChromeでお試しください。");
+        return;
+      }
+
+      const loadVoices = () => {
+        const voices = window.speechSynthesis.getVoices();
+        if (voices.length > 0) {
+          state.frenchVoice =
+            voices.find(v => v.lang === 'fr-FR' && (v.name.includes('Google') || v.name.includes('Thomas') || v.name.includes('Amelie') || v.localService)) ||
+            voices.find(v => v.lang === 'fr-FR') ||
+            voices.find(v => v.lang.startsWith('fr'));
+
+          if (!state.frenchVoice) {
+            showSpeechAlert("端末にフランス語（fr-FR）の音声データが見つかりませんでした。代替音声で再生される場合があります。");
+          } else {
+            els.speechAlert.classList.add('hidden');
+          }
+        }
+      };
+
+      loadVoices();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+    }
+
+    function showSpeechAlert(message) {
+      els.speechAlertText.textContent = message;
+      els.speechAlert.classList.remove('hidden');
+    }
+
+    function speakFrench(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'fr-FR';
+        utterance.rate = state.speechRate;
+        utterance.pitch = 1.0;
+
+        if (state.frenchVoice) {
+          utterance.voice = state.frenchVoice;
+        }
+
+        utterance.onstart = () => {
+          els.speakingBadge.classList.remove('hidden');
+          els.nextRandomBtn.classList.add('speaking-ring');
+        };
+
+        utterance.onend = () => {
+          els.speakingBadge.classList.add('hidden');
+          els.nextRandomBtn.classList.remove('speaking-ring');
+        };
+
+        utterance.onerror = (event) => {
+          els.speakingBadge.classList.add('hidden');
+          els.nextRandomBtn.classList.remove('speaking-ring');
+          if (event.error !== 'interrupted' && event.error !== 'canceled') {
+            showSpeechAlert("音声の再生に失敗しました。消音モード解除や音量設定をご確認ください。");
+          }
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.error("Speech error:", err);
+      }
+    }
+
+    // =========================================================================
+    // 6. 出題ロジック ＆ 画面描画
+    // =========================================================================
+    function getRangeBounds(rangeKey, unitCategory) {
+      if (unitCategory === 'heure') {
+        if (rangeKey === 'basic') return [1, 12];
+        return [1, 24];
+      }
+      switch (rangeKey) {
+        case 'basic': return [1, 20];
+        case 'mid':   return [21, 69];
+        case 'hard':  return [70, 100];
+        default:      return [1, 100];
+      }
+    }
+
+    function generateNextQuestion() {
+      let nextItem = null;
+
+      if (state.activeTab === 'review') {
+        // 苦手復習モード
+        if (state.weakItems.length === 0) {
+          state.currentItem = null;
+          els.initialPrompt.classList.add('hidden');
+          els.answerDisplayArea.classList.add('hidden');
+          els.quizInputArea.classList.add('hidden');
+          els.reviewItemTag.classList.add('hidden');
+          els.emptyReviewPrompt.classList.remove('hidden');
+          els.replayBtn.disabled = true;
+          return;
+        }
+        // 前回と違う問題があれば優先して選ぶ
+        const candidates = state.weakItems.length > 1 && state.currentItem
+          ? state.weakItems.filter(w => w.id !== state.currentItem.id)
+          : state.weakItems;
+        nextItem = candidates[Math.floor(Math.random() * candidates.length)];
+
+      } else if (state.activeTab === 'basic') {
+        const units = ['ans', 'euros', 'heure'];
+        const chosenUnit = state.selectedUnitMode === 'mix'
+          ? units[Math.floor(Math.random() * units.length)]
+          : state.selectedUnitMode;
+        const [min, max] = getRangeBounds(state.selectedRange, chosenUnit);
+        let num;
+        do {
+          num = Math.floor(Math.random() * (max - min + 1)) + min;
+        } while (state.currentItem && state.currentItem.id === `basic-${chosenUnit}-${num}` && (max - min) > 0);
+        nextItem = createBasicQuestion(num, chosenUnit);
+
+      } else if (state.activeTab === 'cafe') {
+        do {
+          nextItem = createCafeQuestion(state.cafeStyle);
+        } while (state.currentItem && state.currentItem.id === nextItem.id);
+
+      } else if (state.activeTab === 'time') {
+        do {
+          nextItem = createTimeQuestion(state.timeStyle);
+        } while (state.currentItem && state.currentItem.id === nextItem.id);
+      }
+
+      state.currentItem = nextItem;
+      resetInputsForNewQuestion();
+
+      // クイズモードONなら最初は入力画面を表示
+      state.isRevealed = !state.isQuizMode;
+      renderCardState();
+
+      els.replayBtn.disabled = false;
+      speakFrench(state.currentItem.speechText);
+    }
+
+    function resetInputsForNewQuestion() {
+      state.selectedQuizUnit = null;
+      els.quizNumberInput.value = "";
+      els.quizEuroInput.value = "";
+      els.quizCentimeInput.value = "";
+      els.quizHourInput.value = "";
+      els.quizMinuteInput.value = "";
+      els.quizFeedbackBanner.classList.add('hidden');
+      updateQuizUnitChoiceStyles();
+    }
+
+    function renderCardState() {
+      els.initialPrompt.classList.add('hidden');
+      els.emptyReviewPrompt.classList.add('hidden');
+
+      if (!state.currentItem) {
+        if (state.activeTab === 'review' && state.weakItems.length === 0) {
+          els.emptyReviewPrompt.classList.remove('hidden');
+        } else {
+          els.initialPrompt.classList.remove('hidden');
+        }
+        els.answerDisplayArea.classList.add('hidden');
+        els.quizInputArea.classList.add('hidden');
+        els.reviewItemTag.classList.add('hidden');
+        return;
+      }
+
+      const item = state.currentItem;
+
+      // 復習タグ表示
+      if (state.activeTab === 'review') {
+        els.reviewItemTag.classList.remove('hidden');
+      } else {
+        els.reviewItemTag.classList.add('hidden');
+      }
+
+      if (state.isRevealed) {
+        // 解答・解説表示
+        els.quizInputArea.classList.add('hidden');
+        els.answerDisplayArea.classList.remove('hidden');
+
+        els.answerMainValue.textContent = item.answerMain;
+        els.answerSubUnit.textContent = item.answerSub;
+        els.japaneseMeaning.textContent = item.jaMeaning;
+        els.frenchText.textContent = item.displayFrench;
+        els.kanaText.textContent = `発音目安: ${item.kana}`;
+
+        if (item.note) {
+          els.logicNote.textContent = `💡 ${item.note}`;
+          els.logicNote.classList.remove('hidden');
+        } else {
+          els.logicNote.classList.add('hidden');
+        }
+      } else {
+        // クイズ解答入力フォーム表示（問題のmodeに合わせて入力欄を切替）
+        els.answerDisplayArea.classList.add('hidden');
+        els.quizInputArea.classList.remove('hidden');
+
+        els.inputGroupBasic.classList.add('hidden');
+        els.inputGroupCafe.classList.add('hidden');
+        els.inputGroupTime.classList.add('hidden');
+
+        if (item.mode === 'basic') {
+          els.quizPromptInstruction.textContent = "聞き取った「数字」と「単位」を解答してください";
+          els.inputGroupBasic.classList.remove('hidden');
+          setTimeout(() => els.quizNumberInput.focus(), 80);
+        } else if (item.mode === 'cafe') {
+          els.quizPromptInstruction.textContent = "聞き取ったお会計金額（ユーロ・サンチーム）を入力";
+          els.inputGroupCafe.classList.remove('hidden');
+          setTimeout(() => els.quizEuroInput.focus(), 80);
+        } else if (item.mode === 'time') {
+          els.quizPromptInstruction.textContent = "聞き取った時刻を「時 : 分」で入力してください";
+          els.inputGroupTime.classList.remove('hidden');
+          setTimeout(() => els.quizHourInput.focus(), 80);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. クイズの答え合わせ ＆ 苦手リスト自動登録・解除
+    // =========================================================================
+    function checkUserAnswer() {
+      if (!state.currentItem) return;
+      const item = state.currentItem;
+
+      let isCorrect = false;
+      let userAnswerText = "";
+
+      if (item.mode === 'basic') {
+        const uNum = parseInt(els.quizNumberInput.value, 10);
+        const uUnit = state.selectedQuizUnit;
+        if (isNaN(uNum) || !uUnit) {
+          highlightInputError(els.quizNumberInput);
+          return;
+        }
+        isCorrect = (uNum === item.data.number) && (uUnit === item.data.unitCategory);
+        const unitLabels = { ans: 'ans', euros: 'euros', heure: 'heure(s)' };
+        userAnswerText = `${uNum} ${unitLabels[uUnit]}`;
+
+      } else if (item.mode === 'cafe') {
+        const uEuro = parseInt(els.quizEuroInput.value, 10);
+        const rawCent = els.quizCentimeInput.value.trim();
+        const uCent = rawCent === "" ? 0 : parseInt(rawCent, 10);
+
+        if (isNaN(uEuro) || isNaN(uCent) || uCent < 0 || uCent > 99) {
+          highlightInputError(els.quizEuroInput);
+          return;
+        }
+        isCorrect = (uEuro === item.data.euros) && (uCent === item.data.centimes);
+        userAnswerText = `${uEuro} € ${String(uCent).padStart(2, '0')}`;
+
+      } else if (item.mode === 'time') {
+        const uHour = parseInt(els.quizHourInput.value, 10);
+        const rawMin = els.quizMinuteInput.value.trim();
+        const uMin = rawMin === "" ? 0 : parseInt(rawMin, 10);
+
+        if (isNaN(uHour) || isNaN(uMin) || uHour < 0 || uHour > 24 || uMin < 0 || uMin > 59) {
+          highlightInputError(els.quizHourInput);
+          return;
+        }
+        // 12時間制と24時間制の柔軟な許容（例: 午後3時30分を 3:30 と答えても 15:30 と答えても正解扱い、ただし moins le quart は正確な分が必要）
+        const normalizedUserHour = uHour === 24 ? 0 : uHour;
+        const targetHour = item.data.hour;
+        const hourMatch = (normalizedUserHour === targetHour) || (normalizedUserHour % 12 === targetHour % 12);
+        isCorrect = hourMatch && (uMin === item.data.minute);
+        userAnswerText = `${String(uHour).padStart(2, '0')} : ${String(uMin).padStart(2, '0')}`;
+      }
+
+      // スコア集計
+      state.totalAnswered += 1;
+      state.isRevealed = true;
+      renderCardState();
+
+      els.quizFeedbackBanner.classList.remove('hidden');
+      if (isCorrect) {
+        state.totalCorrect += 1;
+        state.streakCount += 1;
+        // 苦手リストに入っていたら自動解除！
+        const wasWeak = state.weakItems.some(w => w.id === item.id);
+        if (wasWeak) {
+          removeWeakItem(item.id);
+        }
+
+        els.quizFeedbackBanner.className = "mb-2.5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+        els.quizFeedbackBanner.textContent = wasWeak
+          ? "🎉 正解！苦手リストから克服・解除しました！"
+          : "🎉 正解！バッチリ聞き取れています";
+      } else {
+        state.streakCount = 0;
+        // 間違えた問題を苦手リストへ自動保存！
+        addWeakItem(item);
+
+        els.quizFeedbackBanner.className = "mb-2.5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+        els.quizFeedbackBanner.textContent = `惜しい！あなたの解答: ${userAnswerText}（苦手リストに保存）`;
+      }
+
+      updateScoreUI();
+    }
+
+    function highlightInputError(inputEl) {
+      inputEl.classList.add('border-amber-400', 'bg-amber-50');
+      setTimeout(() => inputEl.classList.remove('border-amber-400', 'bg-amber-50'), 700);
+    }
+
+    function updateQuizUnitChoiceStyles() {
+      els.quizUnitChoices.forEach(btn => {
+        if (btn.dataset.choice === state.selectedQuizUnit) {
+          btn.className = "quiz-unit-choice py-2 px-1 text-xs font-bold rounded-xl border-2 border-[#002395] bg-blue-50 text-[#002395] shadow-sm transition cursor-pointer";
+        } else {
+          btn.className = "quiz-unit-choice py-2 px-1 text-xs font-bold rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-blue-300 transition cursor-pointer";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. タブ切替・各種イベントリスナー
+    // =========================================================================
+    function switchTab(tabKey) {
+      state.activeTab = tabKey;
+
+      // タブのアクティブ見た目更新
+      els.modeTabs.forEach(tab => {
+        if (tab.dataset.tab === tabKey) {
+          tab.className = "mode-tab pb-2.5 pt-2 px-1 text-xs font-extrabold border-b-2 border-[#002395] text-[#002395] flex flex-col items-center gap-0.5 transition relative cursor-pointer";
+        } else {
+          tab.className = "mode-tab pb-2.5 pt-2 px-1 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex flex-col items-center gap-0.5 transition relative cursor-pointer";
+        }
+      });
+
+      // サブオプションエリアの切替
+      els.optionsBasic.classList.toggle('hidden', tabKey !== 'basic');
+      els.optionsCafe.classList.toggle('hidden', tabKey !== 'cafe');
+      els.optionsTime.classList.toggle('hidden', tabKey !== 'time');
+      els.optionsReview.classList.toggle('hidden', tabKey !== 'review');
+
+      // ボタン文言の調整
+      els.nextBtnText.textContent = tabKey === 'review' ? "苦手問題をランダム再生" : "次の問題を再生";
+
+      // 画面リセット
+      state.currentItem = null;
+      els.replayBtn.disabled = true;
+      renderCardState();
+    }
+
+    els.modeTabs.forEach(tab => {
+      tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+    });
+
+    // 基本モード：単位切替
+    els.unitButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedUnitMode = btn.dataset.unit;
+        els.unitButtons.forEach(b => {
+          b.className = "unit-btn py-1.5 px-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        });
+        btn.className = "unit-btn py-1.5 px-1 text-xs font-bold rounded-lg bg-white text-[#002395] shadow-sm transition cursor-pointer";
+        els.heureRangeNote.classList.toggle('hidden', state.selectedUnitMode !== 'heure');
+      });
+    });
+
+    // 基本モード：範囲切替
+    els.rangeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedRange = btn.dataset.range;
+        els.rangeButtons.forEach(b => {
+          b.className = "range-btn py-1.5 px-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        });
+        btn.className = "range-btn py-1.5 px-1 text-xs font-bold rounded-lg bg-white text-[#002395] shadow-sm transition cursor-pointer";
+      });
+    });
+
+    // カフェモード：スタイル切替
+    els.cafeStyleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.cafeStyle = btn.dataset.cafestyle;
+        els.cafeStyleButtons.forEach(b => {
+          b.className = "cafe-style-btn py-2 px-2 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        });
+        btn.className = "cafe-style-btn py-2 px-2 text-xs font-bold rounded-lg bg-white text-[#002395] shadow-sm transition cursor-pointer";
+      });
+    });
+
+    // 時間モード：スタイル切替
+    els.timeStyleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.timeStyle = btn.dataset.timestyle;
+        els.timeStyleButtons.forEach(b => {
+          b.className = "time-style-btn py-1.5 px-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        });
+        btn.className = "time-style-btn py-1.5 px-1 text-xs font-bold rounded-lg bg-white text-[#002395] shadow-sm transition cursor-pointer";
+      });
+    });
+
+    // 苦手リスト全消去
+    els.clearWeakListBtn.addEventListener('click', () => {
+      state.weakItems = [];
+      saveWeakItems();
+      if (state.activeTab === 'review') {
+        state.currentItem = null;
+        els.replayBtn.disabled = true;
+        renderCardState();
+      }
+    });
+
+    // クイズ基本単位選択
+    els.quizUnitChoices.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedQuizUnit = btn.dataset.choice;
+        updateQuizUnitChoiceStyles();
+      });
+    });
+
+    // 答え合わせ・ギブアップ・Enterキー
+    els.checkAnswerBtn.addEventListener('click', checkUserAnswer);
+    [els.quizNumberInput, els.quizEuroInput, els.quizCentimeInput, els.quizHourInput, els.quizMinuteInput].forEach(inp => {
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkUserAnswer();
+      });
+    });
+
+    els.revealBtn.addEventListener('click', () => {
+      if (state.currentItem) {
+        addWeakItem(state.currentItem);
+      }
+      state.streakCount = 0;
+      updateScoreUI();
+      els.quizFeedbackBanner.classList.add('hidden');
+      state.isRevealed = true;
+      renderCardState();
+    });
+
+    // 3段階スピード切替
+    els.speedButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.speechRate = parseFloat(btn.dataset.rate);
+        els.speedButtons.forEach(b => {
+          b.className = "speed-btn py-1.5 text-[11px] font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        });
+        btn.className = "speed-btn py-1.5 text-[11px] font-bold rounded-lg bg-white text-[#002395] shadow-sm transition cursor-pointer";
+      });
+    });
+
+    // クイズモードON/OFFトグル
+    els.quizModeToggle.addEventListener('click', () => {
+      state.isQuizMode = !state.isQuizMode;
+      els.quizModeToggle.setAttribute('aria-pressed', String(state.isQuizMode));
+
+      if (state.isQuizMode) {
+        els.quizModeLabel.textContent = "クイズ入力: ON";
+        els.quizModeLabel.classList.replace('text-slate-600', 'text-[#002395]');
+        els.quizModeToggle.classList.replace('border-slate-300', 'border-blue-400');
+        els.quizModeToggle.classList.replace('bg-white', 'bg-blue-50/70');
+        els.quizModeDot.classList.replace('bg-slate-300', 'bg-[#002395]');
+      } else {
+        els.quizModeLabel.textContent = "クイズ入力: OFF";
+        els.quizModeLabel.classList.replace('text-[#002395]', 'text-slate-600');
+        els.quizModeToggle.classList.replace('border-blue-400', 'border-slate-300');
+        els.quizModeToggle.classList.replace('bg-blue-50/70', 'bg-white');
+        els.quizModeDot.classList.replace('bg-[#002395]', 'bg-slate-300');
+        if (state.currentItem) {
+          state.isRevealed = true;
+          renderCardState();
+        }
+      }
+    });
+
+    // 次へ ＆ もう一度聞く
+    els.nextRandomBtn.addEventListener('click', generateNextQuestion);
+    els.replayBtn.addEventListener('click', () => {
+      if (state.currentItem) {
+        speakFrench(state.currentItem.speechText);
+      }
+    });
+
+    // 特典チートシートモーダル開閉
+    els.openGuideBtn.addEventListener('click', () => els.guideModal.classList.remove('hidden'));
+    els.closeGuideBtn.addEventListener('click', () => els.guideModal.classList.add('hidden'));
+    els.closeGuideFooterBtn.addEventListener('click', () => els.guideModal.classList.add('hidden'));
+    els.guideModal.addEventListener('click', (e) => {
+      if (e.target === els.guideModal) els.guideModal.classList.add('hidden');
+    });
+
+    // 初期化
+    window.addEventListener('DOMContentLoaded', () => {
+      loadWeakItems();
+      initSpeechSynthesis();
+    });
+  </script>
+</body>
+</html>
